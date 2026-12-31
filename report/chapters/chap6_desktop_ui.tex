@@ -24,7 +24,7 @@ Cả hai ứng dụng Desktop đều được tổ chức tách lớp rõ ràng 
 \section{Minh họa giao diện thực tế từng phân hệ}
 
 \subsection{Màn hình Đăng nhập và Tự động nhận diện chế độ}
-Màn hình đăng nhập hỗ trợ chọn hoặc tự động nhận diện **API Mode** (khi `http://localhost:8080` hoạt động) và **Demo Mode** (khi chạy offline), kèm các nút điền nhanh tài khoản mẫu theo 3 vai trò.
+Màn hình đăng nhập hỗ trợ chọn hoặc tự động nhận diện \textbf{API Mode} (khi \texttt{http://localhost:8080} hoạt động) và \textbf{Demo Mode} (khi chạy offline), kèm các nút điền nhanh tài khoản mẫu theo 3 vai trò.
 
 \begin{figure}[H]
   \centering
@@ -77,13 +77,22 @@ Hiển thị danh sách hóa đơn kèm số tiền đã thu, công nợ còn l�
   \caption{Giao diện Quản lý Hóa đơn và Thanh toán nhiều đợt}
 \end{figure}
 
-\subsection{Báo cáo thống kê MIS, Tài khoản và Phân quyền}
-Tổng hợp biểu đồ thực thu 12 tháng, top dụng cụ được thuê nhiều nhất, danh sách tài khoản (khóa/mở khóa) và ma trận phân quyền 3 vai trò.
+\subsection{Quản lý Bảo trì sân, Dụng cụ và Thông báo nội bộ}
+Theo dõi toàn bộ sự cố bảo trì sân thể thao và dụng cụ theo mức độ ưu tiên, cập nhật tiến độ xử lý cùng chi phí bảo trì, đồng thời đăng và quản lý thông báo nội bộ/ưu đãi đến từng cụm sân hoặc khách hàng.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../screenshots/07_bao_tri_thong_bao.png}
+  \caption{Giao diện Quản lý Bảo trì sân, Dụng cụ và Thông báo (Java Swing)}
+\end{figure}
+
+\subsection{Báo cáo thống kê MIS (Q01--Q20), Tài khoản và Phân quyền}
+Tổng hợp biểu đồ doanh thu thực thu 12 tháng, top dụng cụ được thuê nhiều nhất, danh sách tài khoản (khóa/mở khóa) và ma trận phân quyền 3 vai trò trên giao diện C\# WinForms.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.92\textwidth]{../screenshots/07_bao_cao_thong_ke.png}
-  \caption{Giao diện Báo cáo thống kê MIS và Phân quyền}
+  \caption{Giao diện Báo cáo thống kê MIS (Q01--Q20) và Phân quyền (C\# WinForms)}
 \end{figure}
 
 \section{Mã nguồn các thành phần giao diện và biểu đồ tiêu biểu}

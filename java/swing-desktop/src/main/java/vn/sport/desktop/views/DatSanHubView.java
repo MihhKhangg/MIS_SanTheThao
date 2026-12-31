@@ -61,7 +61,7 @@ public class DatSanHubView extends JPanel implements NavigationController.Refres
 
         tabs.addTab("Tìm sân trống & Tạo phiếu", buildSearchAndCreateTab());
         tabs.addTab("Quản lý danh sách đặt sân", tblBookings);
-        tabs.addTab("Lịch sân theo ngày (Q12)", buildScheduleTab());
+        tabs.addTab("Lịch sân theo ngày (Q07)", buildScheduleTab());
         add(tabs, BorderLayout.CENTER);
     }
 

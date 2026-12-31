@@ -2,7 +2,6 @@
 -- 20 CÂU TRUY VẤN T-SQL CỐT LÕI (Q01–Q20) - CỤM SÂN THỂ THAO & DỤNG CỤ
 -- Thành viên 1: 25110227 - Đặng Đoàn Minh Khang (Q01–Q10)
 -- Thành viên 2: 25110335 - Ngô Đức Thành (Q11–Q20)
--- (Đã rút gọn từ 30 câu, bỏ 10 câu trùng lặp / ít giá trị vận hành)
 -- ============================================================
 
 DECLARE @Ngay DATE = '2026-12-29';
