@@ -1,0 +1,36 @@
+# Build outputs
+target/
+bin/
+obj/
+publish-win64/
+*.class
+*.jar
+*.exe
+*.dll
+*.pdb
+!**/gradle-wrapper.jar
+
+# IDE & OS
+.idea/
+.vscode/
+.vs/
+*.iml
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+
+# Runtime working files & logs
+*_demo_working.json
+*.log
+
+# LaTeX build intermediates
+*.aux
+*.fls
+*.fdb_latexmk
+*.out
+*.toc
+*.lof
+*.lot
+*.xdv
+.wrapped/
