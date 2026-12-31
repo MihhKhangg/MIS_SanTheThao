@@ -11,7 +11,7 @@ using SportCourtMIS.WinForms.Utils;
 namespace SportCourtMIS.WinForms.Forms;
 
 /// <summary>
-/// Báo cáo Thống kê (Q01-Q30 + Biểu đồ + Xuất CSV/Excel), Quản lý Tài khoản &amp; Vai trò phân quyền.
+/// Báo cáo Thống kê (Q01-Q20 + Biểu đồ + Xuất CSV/Excel), Quản lý Tài khoản &amp; Vai trò phân quyền.
 /// </summary>
 public sealed class BaoCaoTaiKhoanControl : UserControl, IRefreshableView
 {
@@ -35,7 +35,7 @@ public sealed class BaoCaoTaiKhoanControl : UserControl, IRefreshableView
         var tabs = new TabControl { Dock = DockStyle.Fill };
 
         // Tab 1: Báo cáo thống kê MIS
-        var tpReport = new TabPage("Báo cáo & Biểu đồ MIS (Q01-Q30)");
+        var tpReport = new TabPage("Báo cáo & Biểu đồ MIS (Q01-Q20)");
         var chartSplit = new SplitContainer { Dock = DockStyle.Fill, Orientation = Orientation.Horizontal, SplitterDistance = 280 };
         chartSplit.Panel1.Controls.Add(_chartRev);
         chartSplit.Panel2.Controls.Add(_chartTopEquip);
@@ -86,7 +86,7 @@ public sealed class BaoCaoTaiKhoanControl : UserControl, IRefreshableView
             r.MoTa,
             PhamViQuyen = r.TenVaiTro switch
             {
-                "Admin" => "Toàn quyền hệ thống, tài khoản, phân quyền, báo cáo Q01-Q30",
+                "Admin" => "Toàn quyền hệ thống, tài khoản, phân quyền, báo cáo Q01-Q20",
                 "QuanLy" => "Quản lý cụm sân được phân công, đặt sân, thuê/trả dụng cụ, hóa đơn, bảo trì",
                 _ => "Xem sân trống, đặt sân cá nhân, thuê dụng cụ, xem hóa đơn & thông báo"
             }

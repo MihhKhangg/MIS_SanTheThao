@@ -17,7 +17,7 @@ import java.util.*;
 import java.util.List;
 
 /**
- * Màn hình 22: Báo cáo thống kê MIS (Q01–Q30) theo năm/tháng + 4 biểu đồ + xuất CSV/Excel/PDF.
+ * Màn hình 22: Báo cáo thống kê MIS (Q01–Q20) theo năm/tháng + 4 biểu đồ + xuất CSV/Excel/PDF.
  */
 public class BaoCaoThongKeView extends JPanel implements NavigationController.RefreshablePanel {
     private final SportBusinessService service;
@@ -50,7 +50,7 @@ public class BaoCaoThongKeView extends JPanel implements NavigationController.Re
                 new ModernTableModel.ColumnDef<>("Tổng tiền", h -> FormatUtils.currency(h.tongTien)),
                 new ModernTableModel.ColumnDef<>("Đã thu", h -> FormatUtils.currency(h.daThu)),
                 new ModernTableModel.ColumnDef<>("Còn nợ", h -> FormatUtils.currency(h.conNo))
-        ), "BaoCaoCongNo", "Báo cáo Hóa đơn còn dư nợ (Q22-Q23)");
+        ), "BaoCaoCongNo", "Báo cáo Hóa đơn còn dư nợ (Q15-Q16)");
         tblCongNo.setMatchers(
                 (h, kw) -> h.maPhieuDat.toLowerCase().contains(kw) || h.tenKhachHang.toLowerCase().contains(kw),
                 (h, opt) -> true);

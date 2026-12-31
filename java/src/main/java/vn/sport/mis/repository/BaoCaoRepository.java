@@ -14,7 +14,7 @@ public class BaoCaoRepository {
     @PersistenceContext
     private EntityManager em;
 
-    // Q06: Thong ke tinh trang san theo cum
+    // Q04: Thong ke tinh trang san theo cum
     public List<Map<String, Object>> thongKeSanTheoCum(Integer maQuanLy) {
         String sql = """
             SELECT c.MaCum, c.TenCum, COUNT(s.MaSan) AS TongSan,
@@ -47,7 +47,7 @@ public class BaoCaoRepository {
         return result;
     }
 
-    // Q21: Doanh thu thuc thu du 12 thang
+    // Q14: Doanh thu thuc thu du 12 thang
     public List<Map<String, Object>> doanhThu12Thang(int nam, Integer maQuanLy) {
         String sql = """
             ;WITH ThangTrongNam AS (
@@ -87,7 +87,7 @@ public class BaoCaoRepository {
         return result;
     }
 
-    // Q22 & Q23: Hoa don con du no / qua han
+    // Q15 & Q16: Hoa don con du no / qua han
     public List<Map<String, Object>> hoaDonConNo(LocalDate ngayXet, boolean chiQuaHan, Integer maQuanLy) {
         String sql = """
             SELECT h.MaHoaDon, d.MaPhieuDat, kh.HoTen, kh.SoDienThoai, h.HanThanhToan, h.TongTien,
@@ -128,7 +128,7 @@ public class BaoCaoRepository {
         return result;
     }
 
-    // Q26: Co cau khoan thu theo nam
+    // Q17: Co cau khoan thu theo nam
     public List<Map<String, Object>> coCauKhoanThu(int nam, Integer maQuanLy) {
         String sql = """
             SELECT c.LoaiKhoan, COUNT(*) AS SoDongChiTiet, SUM(c.ThanhTien) AS TongGiaTri
@@ -160,7 +160,7 @@ public class BaoCaoRepository {
         return result;
     }
 
-    // Q30: Bao cao MIS tong hop thang
+    // Q20: Bao cao MIS tong hop thang
     public Map<String, Object> tongHopThang(int nam, int thang, Integer maQuanLy) {
         LocalDate tuNgay = LocalDate.of(nam, thang, 1);
         LocalDate denNgay = tuNgay.plusMonths(1);

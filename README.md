@@ -1,8 +1,8 @@
 ﻿# MIS Quản lý Cụm Sân Thể thao (Cầu lông / Pickleball) & Cho thuê Dụng cụ (`MIS_SanTheThao`)
 
 **Nhóm thực hiện (theo tài liệu thiết kế gốc [Design_SanTheThao_MIS_Khang_Thanh.md](Design_SanTheThao_MIS_Khang_Thanh.md)):**
-- `25110227` — **Đặng Đoàn Minh Khang** (`Q01–Q15`)
-- `25110335` — **Ngô Đức Thành** (`Q16–Q30`)
+- `25110227` — **Đặng Đoàn Minh Khang** (`Q01–Q10`)
+- `25110335` — **Ngô Đức Thành** (`Q11–Q20`)
 
 ---
 
@@ -288,7 +288,7 @@ erDiagram
   - `00_CreateDatabase.sql`: Tạo database `SportCourtMIS` nếu chưa tồn tại.
   - `Schema.sql`: Tạo 14 bảng SQL Server, Primary Key, Foreign Key, Index, Check Constraint.
   - `SeedData.sql`: Nạp **4.078 bản ghi** mẫu nhất quán trên 14 bảng (tối thiểu yêu cầu 3.368).
-  - `Queries_Q01_Q30.sql`: Đầy đủ 30 truy vấn T-SQL phân chia `Q01–Q15` và `Q16–Q30`.
+  - `Queries_Q01_Q20.sql`: Bộ 20 truy vấn T-SQL cốt lõi phân chia `Q01–Q10` và `Q11–Q20`.
   - `VerifyData.sql`: Kiểm tra số lượng từng bảng và tính toàn vẹn dữ liệu.
   - `Setup_All.sql`, `docker-compose.yml`, `INIT_DB.sh`, `INIT_DB.bat`, `README_SQLSERVER.md`: Bộ khởi tạo SQL Server & Backend tự động.
 - `demo-data/`: `sport_demo_data.json` (**4.078 bản ghi**) cho Demo Mode offline.

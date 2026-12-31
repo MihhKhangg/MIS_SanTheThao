@@ -45,8 +45,7 @@ public final class AppConfig {
             Paths.get("demo-data/sport_demo_data.json"),
             Paths.get("../demo-data/sport_demo_data.json"),
             Paths.get("../../demo-data/sport_demo_data.json"),
-            Paths.get("MIS_SanTheThao/demo-data/sport_demo_data.json"),
-            Paths.get("/home/buitanphat/Documents/Project_OOP_2812/MIS_SanTheThao/demo-data/sport_demo_data.json")
+            Paths.get("MIS_SanTheThao/demo-data/sport_demo_data.json")
         };
         for (Path p : candidates) {
             if (Files.exists(p)) {

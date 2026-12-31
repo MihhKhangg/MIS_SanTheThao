@@ -16,7 +16,7 @@ Từ thực tiễn đó, nhóm sinh viên đã nghiên cứu và xây dựng h�
 Hệ thống hướng tới các mục tiêu cốt lõi sau:
 \begin{enumerate}
   \item Chuẩn hóa hoàn toàn mô hình dữ liệu gồm \textbf{14 thực thể} trên Microsoft SQL Server 2022 với đầy đủ khóa chính, khóa ngoại, ràng buộc miền giá trị (\texttt{CHECK}), ràng buộc duy nhất (\texttt{UNIQUE}) và chỉ mục tối ưu truy vấn (\texttt{INDEX}).
-  \item Xây dựng bộ dữ liệu mẫu quy mô lớn (\textbf{4.078 bản ghi}) nhất quán về nghiệp vụ, trải dài 12 tháng, phục vụ trình diễn và kiểm thử đầy đủ \textbf{30 truy vấn MIS (Q01--Q30)}.
+  \item Xây dựng bộ dữ liệu mẫu quy mô lớn (\textbf{4.078 bản ghi}) nhất quán về nghiệp vụ, trải dài 12 tháng, phục vụ trình diễn và kiểm thử đầy đủ \textbf{20 truy vấn MIS cốt lõi (Q01--Q20)}.
   \item Phát triển \textbf{Spring Boot REST API} (48 endpoint) đóng vai trò tầng nghiệp vụ trung tâm, bảo mật bằng JWT và kiểm soát phạm vi dữ liệu theo vai trò (\texttt{Admin}, \texttt{QuanLy}, \texttt{KhachHang}).
   \item Xây dựng hai ứng dụng Desktop độc lập với trải nghiệm tương đương nhau: \textbf{Java Swing (FlatLaf + JFreeChart)} và \textbf{C\# WinForms (.NET 8 + GDI+)}, đều hỗ trợ cơ chế \textbf{tự động nhận diện API Mode / Demo Mode} để vừa chạy trên SQL Server thật vừa có thể trình diễn offline.
 \end{enumerate}
@@ -31,9 +31,9 @@ Dựa trên tài liệu thiết kế gốc \texttt{Design\_SanTheThao\_MIS\_Khan
     \hline
     \textbf{Thành viên} & \textbf{MSSV} & \textbf{Phạm vi phụ trách chính} \\
     \hline
-    Đặng Đoàn Minh Khang & \texttt{25110227} & Thiết kế kiến trúc tổng thể, phân quyền \texttt{VaiTro}/\texttt{NguoiDung}, quản lý \texttt{CumSan}, \texttt{SanTheThao}, \texttt{KhachHang}, \texttt{KhungGioGia}, nghiệp vụ \texttt{DatSan} chống trùng giờ, nhóm truy vấn \textbf{Q01--Q15}, phát triển Java Swing \& Spring Boot Security. \\
+    Đặng Đoàn Minh Khang & \texttt{25110227} & Thiết kế kiến trúc tổng thể, phân quyền \texttt{VaiTro}/\texttt{NguoiDung}, quản lý \texttt{CumSan}, \texttt{SanTheThao}, \texttt{KhachHang}, \texttt{KhungGioGia}, nghiệp vụ \texttt{DatSan} chống trùng giờ, nhóm truy vấn \textbf{Q01--Q10}, phát triển Java Swing \& Spring Boot Security. \\
     \hline
-    Ngô Đức Thành & \texttt{25110335} & Thiết kế kho \texttt{DungCu}, quy trình \texttt{ThueDungCu} (thuê/trả/hư hỏng bồi thường), \texttt{HoaDon}, \texttt{ChiTietHoaDon}, \texttt{ThanhToan} nhiều đợt, \texttt{BaoTriSan}, \texttt{ThongBao}, nhóm truy vấn \textbf{Q16--Q30}, phát triển C\# WinForms \& Docker SQL Server. \\
+    Ngô Đức Thành & \texttt{25110335} & Thiết kế kho \texttt{DungCu}, quy trình \texttt{ThueDungCu} (thuê/trả/hư hỏng bồi thường), \texttt{HoaDon}, \texttt{ChiTietHoaDon}, \texttt{ThanhToan} nhiều đợt, \texttt{BaoTriSan}, \texttt{ThongBao}, nhóm truy vấn \textbf{Q11--Q20}, phát triển C\# WinForms \& Docker SQL Server. \\
     \hline
   \end{tabular}
 \end{table}
@@ -57,7 +57,7 @@ Dựa trên tài liệu thiết kế gốc \texttt{Design\_SanTheThao\_MIS\_Khan
     Quản lý kho dụng cụ, Cho thuê, Trả/Hư hỏng & \checkmark & \checkmark & Xem \& thuê kèm \\ \hline
     Lập hóa đơn \& Ghi nhận thanh toán & \checkmark & \checkmark & Xem hóa đơn mình \\ \hline
     Quản lý bảo trì sân \& Đăng thông báo & \checkmark & \checkmark & Xem thông báo \\ \hline
-    Quản lý tài khoản, Vai trò \& Báo cáo Q01--Q30 & \checkmark & Xem báo cáo & $\times$ \\
+    Quản lý tài khoản, Vai trò \& Báo cáo Q01--Q20 & \checkmark & Xem báo cáo & $\times$ \\
     \hline
   \end{tabular}
 \end{table}

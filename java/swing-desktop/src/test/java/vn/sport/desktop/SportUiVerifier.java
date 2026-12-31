@@ -19,7 +19,7 @@ import java.nio.file.Paths;
  */
 public final class SportUiVerifier {
     public static void main(String[] args) throws Exception {
-        Path outDir = Paths.get("/home/buitanphat/Documents/Project_OOP_2812/MIS_SanTheThao/screenshots");
+        Path outDir = Paths.get("screenshots").toAbsolutePath();
         Files.createDirectories(outDir);
 
         AppConfig.get().setRunMode(AppConfig.RunMode.DEMO);

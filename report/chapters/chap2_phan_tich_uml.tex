@@ -47,7 +47,7 @@ Hệ thống áp dụng kiến trúc 3 tầng chuẩn mực kết hợp cơ ch�
     \node[uc] (u4) at (1.5, -0.3) {Cho thuê / Trả / Bồi thường dụng cụ};
     \node[uc] (u5) at (1.5, -1.4) {Lập hóa đơn \& Thu tiền nhiều đợt};
     \node[uc] (u6) at (1.5, -2.5) {Bảo trì sân \& Đăng thông báo};
-    \node[uc] (u7) at (1.5, -3.6) {Báo cáo MIS Q01--Q30 \& Phân quyền};
+    \node[uc] (u7) at (1.5, -3.6) {Báo cáo MIS Q01--Q20 \& Phân quyền};
 
     \draw[line] (kh.east) -- (u1.west);
     \draw[line] (kh.east) -- (u2.west);
@@ -277,7 +277,7 @@ Hệ thống áp dụng kiến trúc 3 tầng chuẩn mực kết hợp cơ ch�
     \hline
     UC03 & Lập hóa đơn \& Thanh toán nhiều đợt & Gom tiền sân + tiền thuê dụng cụ + tiền bồi thường hư hỏng; tự động đối trừ tiền cọc đợt 1; cho phép thu bổ sung nhiều lần qua nhiều phương thức với điều kiện \texttt{SoTienThu <= ConNo}. \\ \hline
     UC04 & Quản lý khung giờ bảng giá & Cấu hình đơn giá theo cụm sân, loại sân (\texttt{CauLong}/\texttt{Pickleball}), loại ngày (\texttt{NgayThuong}/\texttt{CuoiTuan}), kiểm tra \texttt{GioBatDau < GioKetThuc} và \texttt{DonGiaGio > 0}. \\ \hline
-    UC05 & Báo cáo thống kê MIS Q01--Q30 & Tổng hợp doanh thu thực thu 12 tháng, công nợ quá hạn, top sân/dụng cụ, chi phí bảo trì theo khoảng thời gian và xuất ra CSV / Excel XML. \\
+    UC05 & Báo cáo thống kê MIS Q01--Q20 & Tổng hợp doanh thu thực thu 12 tháng, công nợ quá hạn, top sân/dụng cụ, chi phí bảo trì theo khoảng thời gian và xuất ra CSV / Excel XML. \\
     \hline
   \end{tabular}
 \end{table}

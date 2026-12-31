@@ -1,10 +1,10 @@
 \documentclass[12pt,a4paper]{report}
 
-% --- XeLaTeX + Font Times New Roman (Liberation Serif tương đương 100% metric) ---
+% --- XeLaTeX + Font Times New Roman (ưu tiên Liberation Serif nếu có, fallback Times New Roman trên Windows) ---
 \usepackage{fontspec}
-\setmainfont{Liberation Serif}
-\setsansfont{Liberation Sans}
-\setmonofont{Liberation Mono}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{Times New Roman}}
+\IfFontExistsTF{Liberation Sans}{\setsansfont{Liberation Sans}}{\setsansfont{Arial}}
+\IfFontExistsTF{Liberation Mono}{\setmonofont{Liberation Mono}}{\setmonofont{Consolas}}
 
 % --- Khổ giấy A4 chuẩn: trên 2cm, dưới 2cm, phải 2cm, trái 3cm ---
 \usepackage[top=2.0cm, bottom=2.0cm, left=3.0cm, right=2.0cm]{geometry}
@@ -97,9 +97,9 @@
 
   \begin{tabular}{rl}
     \textbf{Sinh viên thực hiện 1:} & Đặng Đoàn Minh Khang — MSSV: \texttt{25110227} \\
-    \textbf{Phân công truy vấn:} & Q01 -- Q15, Quản trị hệ thống \& Đặt sân \\[0.3cm]
+    \textbf{Phân công truy vấn:} & Q01 -- Q10, Quản trị hệ thống \& Đặt sân \\[0.3cm]
     \textbf{Sinh viên thực hiện 2:} & Ngô Đức Thành — MSSV: \texttt{25110335} \\
-    \textbf{Phân công truy vấn:} & Q16 -- Q30, Dụng cụ, Hóa đơn \& Bảo trì \\[0.5cm]
+    \textbf{Phân công truy vấn:} & Q11 -- Q20, Dụng cụ, Hóa đơn \& Bảo trì \\[0.5cm]
     \textbf{Mã nguồn lưu trữ:} & \url{https://github.com/MihhKhangg/MIS_SanTheThao} \\
   \end{tabular}
 
@@ -116,7 +116,7 @@
 
 Nhóm sinh viên thực hiện gồm \textbf{Đặng Đoàn Minh Khang (25110227)} và \textbf{Ngô Đức Thành (25110335)} xin trân trọng cảm ơn giảng viên hướng dẫn đã truyền đạt kiến thức nền tảng về Hệ thống Thông tin Quản lý (MIS), Lập trình Hướng đối tượng (OOP), Cơ sở dữ liệu quan hệ SQL Server và Kiến trúc phần mềm nhiều tầng.
 
-Nhóm xin cam đoan toàn bộ nội dung báo cáo, mô hình cơ sở dữ liệu 14 thực thể, bộ 30 truy vấn T-SQL (\texttt{Q01–Q30}), mã nguồn Spring Boot Backend, ứng dụng Desktop Java Swing và C\# WinForms, cùng các kết quả kiểm thử trong tài liệu này đều được nhóm trực tiếp thiết kế, cài đặt và kiểm chứng thực tế trên hệ thống.
+Nhóm xin cam đoan toàn bộ nội dung báo cáo, mô hình cơ sở dữ liệu 14 thực thể, bộ 20 truy vấn T-SQL (\texttt{Q01–Q20}), mã nguồn Spring Boot Backend, ứng dụng Desktop Java Swing và C\# WinForms, cùng các kết quả kiểm thử trong tài liệu này đều được nhóm trực tiếp thiết kế, cài đặt và kiểm chứng thực tế trên hệ thống.
 
 \newpage
 \addtocontents{toc}{\protect\thispagestyle{empty}}
