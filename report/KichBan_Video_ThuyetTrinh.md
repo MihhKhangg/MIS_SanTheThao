@@ -1,8 +1,9 @@
 # 🎬 KỊCH BẢN VIDEO THUYẾT TRÌNH — MIS Quản lý Cụm Sân Thể thao & Cho thuê Dụng cụ
 
 **Nhóm:** Đặng Đoàn Minh Khang (25110227) · Ngô Đức Thành (25110335)  
+**Ngày báo cáo:** Thứ Bảy, 02/01/2027  
 **Repository:** https://github.com/MihhKhangg/MIS_SanTheThao  
-**Thời lượng dự kiến:** 16–20 phút  
+**Thời lượng dự kiến:** 18–22 phút  
 **Ký hiệu trong kịch bản:**
 - 🖥️ **MÀN HÌNH** — những gì cần hiện trên màn hình khi quay
 - 🎙️ **LỜI THOẠI** — câu nói (đọc tự nhiên, không cần thuộc từng chữ)
@@ -26,39 +27,69 @@
 
 ---
 
-## PHẦN 1 — Ý TƯỞNG ĐỀ TÀI (0:00 – 1:15)
+## PHẦN 1 — Ý TƯỞNG, BÀI TOÁN THỰC TẾ & PHẠM VI BÁO CÁO (0:00 – 2:30)
 
-🖥️ **MÀN HÌNH:** Slide tiêu đề hoặc phần mở đầu [README.md](../README.md).
+🖥️ **MÀN HÌNH:** Mở [Design_SanTheThao_MIS_Khang_Thanh.md](../Design_SanTheThao_MIS_Khang_Thanh.md) (bảng thông tin chung, Phần 1.1–1.3 & Phần 7.1) hoặc slide mở đầu.
+
+### 1.1 Lời chào & Bối cảnh bài toán thực tế (0:00 – 1:10)
 
 🎙️ **[KHANG]:**
-> "Xin chào thầy/cô và các bạn. Nhóm em gồm Đặng Đoàn Minh Khang và Ngô Đức Thành. Hôm nay nhóm em xin trình bày đồ án **Hệ thống thông tin quản lý cụm sân thể thao (Cầu lông / Pickleball) và cho thuê dụng cụ**.
+> "Xin chào thầy/cô và các bạn. Nhóm em gồm Đặng Đoàn Minh Khang (MSSV `25110227`) và Ngô Đức Thành (MSSV `25110335`). Hôm nay, Thứ Bảy ngày 02/01/2027, nhóm em xin trình bày đồ án môn học **Hệ thống thông tin quản lý cụm sân thể thao (Cầu lông / Pickleball) và cho thuê dụng cụ**.
 >
-> **Ý tưởng xuất phát từ bài toán thực tế:** hiện nay phong trào chơi Cầu lông và Pickleball phát triển rất mạnh, nhiều cơ sở vận hành nhiều cụm sân cùng lúc nhưng vẫn ghi lịch bằng sổ giấy hoặc Excel rời rạc. Điều này dẫn tới 4 vấn đề lớn: **dễ trùng lịch đặt sân**, **nhầm giá theo khung giờ thường/giờ vàng/cuối tuần**, **thất thoát vợt và dụng cụ cho thuê**, và **chủ sân không có báo cáo doanh thu, công nợ tập trung**.
+> **Ý tưởng đề tài xuất phát từ bài toán thực tế rất quen thuộc:** phong trào chơi Cầu lông và Pickleball hiện nay phát triển rất mạnh. Nhiều đơn vị sở hữu cùng lúc nhiều cụm sân, mỗi cụm có nhiều sân và kinh doanh kèm dịch vụ cho thuê vợt, giày, bóng, phụ kiện — nhưng đa số vẫn ghi lịch bằng sổ giấy, Excel rời rạc hoặc nhắn tin Zalo. Cách làm thủ công này gây ra **5 bất cập lớn**:
+> 1. **Trùng lịch đặt sân (Double-booking):** nhất là vào khung giờ vàng 17h–22h, hai nhân viên ghi nhận riêng lẻ dễ đặt trùng một sân cho hai khách khác nhau.
+> 2. **Nhầm lẫn bảng giá:** giá sân Cầu lông và Pickleball khác nhau, lại thay đổi theo *giờ thường*, *giờ vàng* và *cuối tuần* — nếu khách chơi vắt ngang nhiều khung giờ thì tính nhẩm rất dễ sai.
+> 3. **Thất thoát kho dụng cụ cho thuê:** không biết chính xác còn bao nhiêu vợt/giày khả dụng tại từng cụm, dễ quên thu hồi khi khách về hoặc không tính được phí bồi thường khi khách làm hỏng, mất.
+> 4. **Khó đối soát tiền cọc và công nợ:** khách thường cọc trước một phần rồi cuối buổi trả nốt bằng nhiều hình thức (tiền mặt, chuyển khoản, ví điện tử), dễ dẫn đến tính trùng tiền cọc hoặc sót nợ quá hạn.
+> 5. **Thiếu số liệu quản trị (MIS):** chủ chuỗi sân không nắm được công suất từng cụm, doanh thu thực thu 12 tháng, tỷ trọng giữa tiền sân với dịch vụ cho thuê, hay chi phí bảo trì để ra quyết định mở rộng sân hay điều chỉnh bảng giá."
+
+### 1.2 Mục tiêu, phân quyền & phạm vi buổi báo cáo (1:10 – 2:30)
+
+🖥️ **MÀN HÌNH:** Lướt nhanh bảng **3 vai trò** (Mục 1.3), **12 phân hệ** (Mục 1.4) và **Phần 7.1** trong [Design_SanTheThao_MIS_Khang_Thanh.md](../Design_SanTheThao_MIS_Khang_Thanh.md).
+
+🎙️ **[KHANG]:**
+> "Từ thực tế đó, nhóm em đặt mục tiêu xây dựng hệ thống MIS giải quyết trọn vẹn vòng đời nghiệp vụ với **3 nguyên tắc cốt lõi**:
+> - **Chống trùng lịch & lưu vết giá (Snapshot):** chốt tiền sân và đơn giá thuê ngay lúc giao dịch để sau này có sửa bảng giá cũng không làm sai lịch sử.
+> - **Phân biệt rạch ròi Tiền cọc – Doanh thu thực thu – Công nợ:** doanh thu MIS tính theo dòng tiền thực thu trên bảng `ThanhToan`, còn tiền cọc được đối trừ như đợt thanh toán đầu tiên của hóa đơn.
+> - **Phân quyền 3 vai trò gắn với phạm vi dữ liệu:** `Admin` toàn quyền toàn chuỗi; `QuanLy` chỉ thao tác đúng cụm sân mình phụ trách (`CumSan.MaQuanLy`); `KhachHang` chỉ tìm sân trống, đặt sân và xem hóa đơn của chính mình.
 >
-> Vì vậy nhóm em xây dựng một hệ thống MIS hoàn chỉnh, đặc biệt là **cài đặt song song hai ứng dụng Desktop bằng C# WinForms và Java Swing**, dùng chung một **Backend Spring Boot** và **cơ sở dữ liệu SQL Server**."
+> **Về quy mô đồ án**, nhóm em hoàn thiện xuyên suốt từ thiết kế đến cài đặt thực tế:
+> - Chuẩn hóa **14 thực thể**, lược đồ **ERD & mô hình quan hệ (RR)**, đặc tả **12 phân hệ với 20 chức năng (`F01–F20`)** và sơ đồ tuần tự;
+> - Xây dựng **kiến trúc 3 tầng** (SQL Server + Java Spring Boot + song song 2 app Desktop **C# WinForms** và **Java Swing**);
+> - Hoàn thiện và chạy kiểm chứng **20 câu truy vấn T-SQL (`Q01–Q20`)**, chia đều **10 câu mỗi thành viên** (em phụ trách `Q01–Q10`, bạn Thành phụ trách `Q11–Q20`)."
 
 ---
 
-## PHẦN 2 — KIẾN TRÚC TỔNG THỂ (1:15 – 2:45)
+## PHẦN 2 — KIẾN TRÚC TỔNG THỂ & MÔ HÌNH 14 THỰC THỂ (2:30 – 4:30)
 
-🖥️ **MÀN HÌNH:** Mục **"2. Kiến trúc hệ thống"** và **sơ đồ ERD (14 thực thể)** trong [README.md](../README.md).
+### 2.1 Kiến trúc 3 tầng & cơ chế Dual-Mode (2:30 – 3:30)
+
+🖥️ **MÀN HÌNH:** Mở [README.md](../README.md) (chế độ Preview) tại mục **"2. Kiến trúc hệ thống"**.
 
 🎙️ **[THÀNH]:**
-> "Về kiến trúc, hệ thống chia thành **3 tầng rõ ràng**:
-> - **Tầng dữ liệu:** SQL Server với database `SportCourtMIS`, gồm **14 bảng** chuẩn hóa và **4.078 bản ghi mẫu** trải dài 12 tháng.
-> - **Tầng nghiệp vụ (Backend):** REST API viết bằng **Java Spring Boot**, chạy ở cổng `8080`, bảo mật bằng **JWT** và phân quyền 3 vai trò (`Admin`, `QuanLy`, `KhachHang`).
-> - **Tầng giao diện (Desktop):** Hai ứng dụng độc lập — **C# WinForms (.NET 8)** và **Java Swing** — gọi chung vào bộ REST API này.
+> "Tiếp theo em xin trình bày **kiến trúc tổng thể** của hệ thống. Nhóm em thiết kế theo mô hình **Client–Server 3 tầng tách biệt**:
+> - **Tầng 1 — Cơ sở dữ liệu (SQL Server):** lưu database `SportCourtMIS` với **14 bảng**, đầy đủ khóa chính, khóa ngoại, ràng buộc `CHECK`/`UNIQUE`, chỉ mục tối ưu và **4.078 bản ghi mẫu** trải dài đủ 12 tháng.
+> - **Tầng 2 — Backend nghiệp vụ (Java Spring Boot, cổng `8080`):** đóng vai trò trung tâm xử lý toàn bộ luật nghiệp vụ trong Transaction (khóa sân chống trùng giờ, trừ/hoàn kho dụng cụ, đối trừ cọc), bảo mật bằng **JWT + BCrypt** và phơi bày **48 REST API** chuẩn JSON. Nhờ tách Backend độc lập, cả hai ứng dụng Desktop — và sau này nếu làm thêm Web hay Mobile — đều dùng chung một nguồn dữ liệu và một bộ quy tắc nghiệp vụ.
+> - **Tầng 3 — Ứng dụng Desktop (C# WinForms & Java Swing):** hai client độc lập phục vụ nhân viên quầy lễ tân, quản lý cụm và khách hàng.
 >
-> Ngoài ra, cả hai app đều hỗ trợ cơ chế **Dual-Mode**: khi có server thì tự động chạy **API Mode** (đọc/ghi SQL Server), còn khi offline thì tự chuyển sang **Demo Mode** (đọc/ghi file `demo-data/sport_demo_data.json`), đảm bảo lúc nào cũng chạy được."
+> Điểm cộng về mặt triển khai là **cơ chế Dual-Mode tự động**: khi mở màn hình đăng nhập, app tự ping `http://localhost:8080/api/health`. Nếu Backend và SQL Server đang bật thì tự vào **API Mode** (đọc/ghi dữ liệu thật trên SQL Server); nếu chạy offline chưa bật server thì tự chuyển sang **Demo Mode** dùng bộ JSON cục bộ `demo-data/sport_demo_data.json` đủ 4.078 bản ghi để luôn vận hành và trình diễn mượt mà."
 
-🖥️ **MÀN HÌNH:** Chỉ chuột vào ERD theo luồng `CumSan → SanTheThao → DatSan → HoaDon → ThanhToan` và `DungCu → ThueDungCu`.
+### 2.2 Mô hình 14 thực thể trên sơ đồ ERD & luồng nghiệp vụ (3:30 – 4:30)
+
+🖥️ **MÀN HÌNH:** Cuộn xuống mục **"3. Sơ đồ ERD (14 thực thể)"** trong [README.md](../README.md) (đã render sơ đồ Mermaid), rê chuột theo từng cụm bảng khi nói.
 
 🎙️ **[THÀNH]:**
-> "Luồng dữ liệu xuyên suốt hệ thống: một **cụm sân** gồm nhiều **sân** và **khung giờ giá**; khách hàng **đặt sân** theo khung giờ; có thể **thuê thêm dụng cụ**; cuối buổi hệ thống lập **hóa đơn**, đối trừ cọc và ghi nhận **thanh toán** nhiều đợt; song song đó quản lý **bảo trì** và **thông báo**."
+> "Để dễ theo dõi, **14 thực thể** trong sơ đồ ERD được chia thành **4 nhóm logic**:
+> 1. **Nhóm Quản trị & Danh mục (6 bảng):** `VaiTro`, `NguoiDung`, `CumSan`, `SanTheThao`, `KhungGioGia` và `KhachHang` — định nghĩa ai dùng hệ thống, có những cụm sân/sân nào và bảng giá theo khung giờ ra sao.
+> 2. **Nhóm Đặt sân & Cho thuê dụng cụ (3 bảng):** `DatSan`, `DungCu`, `ThueDungCu` — trung tâm vận hành hằng ngày tại quầy.
+> 3. **Nhóm Tài chính & Công nợ (3 bảng):** `HoaDon` (gắn 1–1 với `DatSan`), `ChiTietHoaDon` (tách rõ tiền sân, thuê dụng cụ, bồi thường, phụ thu) và `ThanhToan` (quan hệ 1–N với `HoaDon` để hỗ trợ trả nhiều đợt và cấp mã biên lai riêng).
+> 4. **Nhóm Vận hành & Điều hành (2 bảng):** `BaoTriSan` (theo dõi sự cố sân hoặc dụng cụ theo mức ưu tiên và chi phí) và `ThongBao` (gửi thông báo toàn hệ thống, theo cụm hoặc riêng khách hàng).
+>
+> Nhìn theo một vòng đời khách hàng thực tế: một **cụm sân** quản lý nhiều **sân** và **khung giờ giá** → khách hàng **đặt sân** theo khung giờ (chốt tiền sân và tiền cọc) → trong lúc chơi có thể **thuê dụng cụ** (trừ tồn kho khả dụng, nếu hỏng thì ghi nhận bồi thường) → cuối buổi lập **hóa đơn** gom toàn bộ khoản thu, đối trừ tiền cọc và ghi nhận **thanh toán**."
 
 ---
 
-## PHẦN 3 — PHẦN C# WINFORMS: GIẢI THÍCH CÁC FILE & SHOW CODE (2:45 – 6:15)
+## PHẦN 3 — PHẦN C# WINFORMS: GIẢI THÍCH CÁC FILE & SHOW CODE (4:30 – 8:00)
 
 > 🖥️ **MÀN HÌNH:** Mở rộng thư mục `csharp/SportCourtMIS.WinForms/` trong thanh Explorer, chỉ vào từng thư mục/file khi giải thích, rồi mở 3–4 file tiêu biểu.
 
@@ -102,7 +133,7 @@
 
 ---
 
-## PHẦN 4 — PHẦN JAVA (SPRING BOOT BACKEND & JAVA SWING): GIẢI THÍCH CÁC FILE & SHOW CODE (6:15 – 10:15)
+## PHẦN 4 — PHẦN JAVA (SPRING BOOT BACKEND & JAVA SWING): GIẢI THÍCH CÁC FILE & SHOW CODE (8:00 – 12:00)
 
 > 🖥️ **MÀN HÌNH:** Mở rộng thư mục `java/` (phần Backend) rồi `java/swing-desktop/` (phần Desktop) trong Explorer.
 
@@ -154,7 +185,7 @@
 
 ---
 
-## PHẦN 5 — SO SÁNH 2 NGÔN NGỮ: VÌ SAO DÙNG C# & VÌ SAO DÙNG JAVA (10:15 – 13:15)
+## PHẦN 5 — SO SÁNH 2 NGÔN NGỮ: VÌ SAO DÙNG C# & VÌ SAO DÙNG JAVA (12:00 – 15:00)
 
 > 🖥️ **MÀN HÌNH:** Mở **Split Editor** (C# bên trái, Java bên phải) lướt nhanh 2 cặp file: `LoginForm.cs` vs `LoginFrame.java` (`async/await` vs `SwingWorker`) và `DemoSportRepository.cs` vs `DemoSportRepository.java` (LINQ vs Stream API), sau đó hiện bảng so sánh.
 
@@ -197,7 +228,7 @@
 
 ---
 
-## PHẦN 6 — DEMO 20 CÂU TRUY VẤN MIS (13:15 – 15:30)
+## PHẦN 6 — DEMO 20 CÂU TRUY VẤN MIS (15:00 – 17:15)
 
 🖥️ **MÀN HÌNH:** Mở thư mục `database/` giới thiệu nhanh các file (`Schema.sql`, `SeedData.sql`, `VerifyData.sql`, `docker-compose.yml`), sau đó mở [Queries_Q01_Q20.sql](../database/Queries_Q01_Q20.sql) và chạy trực tiếp trong terminal bằng lệnh `.\database\RUN_QUERIES.bat Q06`, `Q14`, `Q20` (hoặc `ALL`) để hiện bảng kết quả thật từ SQL Server.
 
@@ -217,39 +248,41 @@
   - `Q18` Phiếu bảo trì chưa xong theo mức ưu tiên · `Q19` Chi phí bảo trì theo tháng · ⭐ **`Q20` Báo cáo tổng hợp điều hành kỳ (Doanh thu – Công nợ – Bảo trì)** bằng 4 CTE kết hợp.
 
 🎙️ **[KHANG]:**
-> "6 truy vấn thống kê quan trọng nhất (`Q04, Q14, Q15, Q16, Q17, Q20`) được tích hợp thẳng vào [BaoCaoRepository.java](../java/src/main/java/vn/sport/mis/repository/BaoCaoRepository.java) của Spring Boot để cấp dữ liệu cho Dashboard và trang Báo cáo."
+> "Toàn bộ 20 câu T-SQL và script `CREATE TABLE` / `INSERT INTO` đều đã được **đối chiếu khớp 100% tên bảng, tên cột và kiểu dữ liệu** với mô hình 14 thực thể, đồng thời **thực thi kiểm chứng thực tế trên SQL Server** với các trường hợp biên như: cụm sân chưa có sân vẫn hiện `0` (`Q04`), đặt sân sát mép `18:00–20:00` và `20:00–21:00` không báo trùng (`Q06`), tháng chưa có giao dịch vẫn hiện đủ 12 tháng với doanh thu `0` (`Q14`), và tách 3 CTE độc lập tránh lỗi nhân chéo dữ liệu (`Q20`).
+>
+> 6 truy vấn thống kê quan trọng nhất (`Q04, Q14, Q15, Q16, Q17, Q20`) được tích hợp thẳng vào [BaoCaoRepository.java](../java/src/main/java/vn/sport/mis/repository/BaoCaoRepository.java) của Spring Boot để cấp dữ liệu cho Dashboard và trang Báo cáo."
 
 ---
 
-## PHẦN 7 — GIỚI THIỆU & DEMO ỨNG DỤNG THỰC TẾ (15:30 – 19:00)
+## PHẦN 7 — GIỚI THIỆU & DEMO ỨNG DỤNG THỰC TẾ (17:15 – 20:45)
 
 > 🖥️ Chuyển sang quay trực tiếp hai ứng dụng đang chạy (**Java Swing** trước, sau đó **C# WinForms**).
 
-### 7.1 Đăng nhập & Tự động dò chế độ (15:30 – 16:00)
+### 7.1 Đăng nhập & Tự động dò chế độ (17:15 – 17:45)
 🖥️ Mở cửa sổ Đăng nhập Java Swing → chỉ dòng trạng thái tự kiểm tra `localhost:8080` → bấm **"Admin (Khang)"** → **Đăng nhập**.
 
 🎙️ **[KHANG]:**
 > "Khi mở app, hệ thống tự kiểm tra server ở cổng `8080`. Nếu có Backend sẽ vào **API Mode**, ngược lại tự chuyển **Demo Mode** để thao tác ngay trên 4.078 bản ghi mẫu. Em đăng nhập bằng tài khoản `Admin`."
 
-### 7.2 Dashboard tổng quan (16:00 – 16:30)
+### 7.2 Dashboard tổng quan (17:45 – 18:15)
 🖥️ Chỉ các thẻ KPI và 4 biểu đồ trên trang **01. Dashboard**.
 
 🎙️ **[KHANG]:**
 > "Dashboard hiển thị nhanh tổng số sân, tình trạng sẵn sàng/bảo trì, doanh thu thực thu 12 tháng, cơ cấu theo loại sân Cầu lông/Pickleball và top dụng cụ thuê nhiều nhất — đúng vai trò hỗ trợ ra quyết định của một hệ thống MIS."
 
-### 7.3 Đặt sân, tìm sân trống & kiểm tra chống trùng giờ (16:30 – 17:20) ⭐
+### 7.3 Đặt sân, tìm sân trống & kiểm tra chống trùng giờ (18:15 – 19:05) ⭐
 🖥️ Vào **02. Đặt sân & Lịch trống** → chọn cụm, loại sân, ngày, khung giờ → **Tìm sân trống** → chọn 1 sân → **Tạo phiếu đặt** → thử đặt lại đúng sân & khung giờ đó để hiện cảnh báo trùng lịch.
 
 🎙️ **[THÀNH]:**
 > "Nhân viên chọn ngày và khung giờ, bấm Tìm sân trống để chỉ hiện các sân hợp lệ. Em tạo một phiếu đặt thành công, sau đó thử đặt trùng lại chính sân và khung giờ đó — hệ thống lập tức chặn và báo *'Sân đã có lịch đặt trùng khung giờ này'*."
 
-### 7.4 Dụng cụ cho thuê & Hóa đơn thanh toán (17:20 – 18:10)
+### 7.4 Dụng cụ cho thuê & Hóa đơn thanh toán (19:05 – 19:55)
 🖥️ Vào **05. Dụng cụ & Cho thuê** (thuê kèm phiếu đặt, trả / báo hư hỏng bồi thường) → sang **06. Hóa đơn & Thanh toán** (lập hóa đơn đối trừ cọc, ghi nhận thanh toán, xem công nợ).
 
 🎙️ **[THÀNH]:**
 > "Khi cho thuê dụng cụ, số lượng khả dụng tự giảm; khi trả sẽ cộng lại, còn nếu báo hư hỏng hệ thống tự tính tiền bồi thường cộng vào hóa đơn. Ở mục Hóa đơn, tiền sân, tiền dụng cụ và tiền cọc được tổng hợp tự động và hỗ trợ thanh toán nhiều đợt."
 
-### 7.5 Phân quyền 3 vai trò & Lướt bản C# WinForms (18:10 – 19:00)
+### 7.5 Phân quyền 3 vai trò & Lướt bản C# WinForms (19:55 – 20:45)
 🖥️ Đăng xuất → đăng nhập **"Khách (Minh)"** cho thấy menu rút gọn và chỉ xem được phiếu của mình. Sau đó chuyển sang app **C# WinForms**, đăng nhập Admin và lướt nhanh Dashboard → Đặt sân → Hóa đơn → Báo cáo & Phân quyền.
 
 🎙️ **[KHANG]:**
@@ -257,7 +290,7 @@
 
 ---
 
-## PHẦN 8 — KẾT LUẬN (19:00 – 19:45)
+## PHẦN 8 — KẾT LUẬN (20:45 – 21:30)
 
 🖥️ **MÀN HÌNH:** Đặt 2 cửa sổ app Java Swing và C# WinForms cạnh nhau.
 

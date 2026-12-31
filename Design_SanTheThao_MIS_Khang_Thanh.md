@@ -10,9 +10,9 @@
 | Công nghệ Backend | Java – Spring Boot (RESTful API, Spring Security, JPA/JDBC) |
 | Công nghệ Client | C# – WinForms (Desktop Application tiêu thụ REST API) |
 | Hệ quản trị CSDL | Microsoft SQL Server |
-| Ngày báo cáo | Thứ Ba, 29/12/2026 |
-| Phạm vi buổi báo cáo | Báo cáo bản thiết kế MIS và 30 câu truy vấn; **không trình bày mã nguồn** |
-| Quy mô thiết kế | 14 thực thể chuẩn hóa, 12 phân hệ nghiệp vụ, 20 đặc tả chức năng (`F01–F20`), 30 truy vấn SQL (`Q01–Q30`) |
+| Ngày báo cáo | Thứ Bảy, 02/01/2027 |
+| Phạm vi buổi báo cáo | Báo cáo bản thiết kế MIS và 20 câu truy vấn; **không trình bày mã nguồn** |
+| Quy mô thiết kế | 14 thực thể chuẩn hóa, 12 phân hệ nghiệp vụ, 20 đặc tả chức năng (`F01–F20`), 20 truy vấn SQL (`Q01–Q20`) |
 
 ---
 
@@ -351,13 +351,13 @@ Quản lý thông báo lịch bảo trì, điều chỉnh giá hoặc chương t
 
 | Nhóm bảng / Nghiệp vụ | Chỉ mục đề xuất (ngoài PK & UNIQUE) | Mục tiêu hiệu năng & toàn vẹn |
 |---|---|---|
-| `DatSan` | `IX_DatSan_San_Ngay_Gio (MaSan, NgayDat, GioBatDau, GioKetThuc) INCLUDE (TrangThai)` | Tăng tốc kiểm tra trùng lịch đặt sân, lọc sân trống theo khung giờ và thống kê lượt đặt theo tháng (`Q11`, `Q12`, `Q13`, `Q15`). |
-| `KhungGioGia` | `IX_KhungGioGia_Cum_Loai (MaCum, LoaiSan, LoaiNgay, TrangThai)` | Tăng tốc tra cứu đơn giá giờ vàng/thường khi tính tiền sân tự động (`Q05`, `Q08`). |
-| `ThueDungCu` | `IX_ThueDungCu_DatSan_TrangThai (MaDatSan, TrangThai) INCLUDE (MaDungCu, SoLuong)` | Tối ưu truy vấn dụng cụ đang thuê chưa trả, dụng cụ hư hỏng và tổng hợp hóa đơn (`Q16`, `Q17`, `Q20`). |
-| `HoaDon` | `IX_HoaDon_TrangThai_Han (TrangThai, HanThanhToan) INCLUDE (MaDatSan, TongTien, NgayLap)` | Tối ưu truy vấn hóa đơn còn dư nợ, hóa đơn quá hạn và tổng hợp công nợ cuối kỳ (`Q22`, `Q23`, `Q30`). |
-| `ThanhToan` | `IX_ThanhToan_Ngay_HoaDon (NgayThanhToan, MaHoaDon) INCLUDE (SoTien, PhuongThuc)` | Tối ưu báo cáo doanh thu thực thu 12 tháng và theo phương thức thanh toán (`Q21`, `Q25`, `Q30`). |
-| `BaoTriSan` | `IX_BaoTriSan_TrangThai_UuTien (TrangThai, MucUuTien DESC, NgayBao ASC)` | Tối ưu hàng đợi xử lý sự cố ưu tiên cao và thống kê chi phí bảo trì theo tháng hoàn tất (`Q27`, `Q28`). |
-| `ThongBao` | `IX_ThongBao_TrangThai_HieuLuc (TrangThai, NgayBatDau, NgayKetThuc)` | Tăng tốc lọc thông báo đang còn hiệu lực trong cửa sổ 7 ngày (`Q29`). |
+| `DatSan` | `IX_DatSan_San_Ngay_Gio (MaSan, NgayDat, GioBatDau, GioKetThuc) INCLUDE (TrangThai)` | Tăng tốc kiểm tra trùng lịch đặt sân, lọc sân trống theo khung giờ và thống kê lượt đặt theo tháng (`Q06`, `Q07`, `Q08`, `Q10`). |
+| `KhungGioGia` | `IX_KhungGioGia_Cum_Loai (MaCum, LoaiSan, LoaiNgay, TrangThai)` | Tăng tốc tra cứu đơn giá giờ vàng/thường khi tính tiền sân tự động (`Q03`). |
+| `ThueDungCu` | `IX_ThueDungCu_DatSan_TrangThai (MaDatSan, TrangThai) INCLUDE (MaDungCu, SoLuong)` | Tối ưu truy vấn dụng cụ đang thuê chưa trả, dụng cụ hư hỏng và tổng hợp hóa đơn (`Q11`, `Q12`, `Q13`). |
+| `HoaDon` | `IX_HoaDon_TrangThai_Han (TrangThai, HanThanhToan) INCLUDE (MaDatSan, TongTien, NgayLap)` | Tối ưu truy vấn hóa đơn còn dư nợ, hóa đơn quá hạn và tổng hợp công nợ cuối kỳ (`Q15`, `Q16`, `Q20`). |
+| `ThanhToan` | `IX_ThanhToan_Ngay_HoaDon (NgayThanhToan, MaHoaDon) INCLUDE (SoTien, PhuongThuc)` | Tối ưu báo cáo doanh thu thực thu 12 tháng và tổng hợp điều hành kỳ (`Q14`, `Q20`). |
+| `BaoTriSan` | `IX_BaoTriSan_TrangThai_UuTien (TrangThai, MucUuTien DESC, NgayBao ASC)` | Tối ưu hàng đợi xử lý sự cố ưu tiên cao và thống kê chi phí bảo trì theo tháng hoàn tất (`Q18`, `Q19`). |
+| `ThongBao` | `IX_ThongBao_TrangThai_HieuLuc (TrangThai, NgayBatDau, NgayKetThuc)` | Tăng tốc lọc thông báo đang còn hiệu lực theo phạm vi cụm sân / khách hàng. |
 
 ---
 
@@ -654,7 +654,7 @@ flowchart TD
     I2 --> I3["3. Phan cong MaNguoiXuLy -> Chuyen DangXuLy (San co the chuyen BaoTri)"]
     I3 -->|"Khong hop le / Trung lap"| I4["Chuyen Huy (ChiPhi = 0)"]
     I3 -->|"Sua chua xong"| I5["4. Nghiem thu: Chuyen HoanTat, ghi NgayHoanTat >= NgayBao & ChiPhi >= 0"]
-    I5 --> I6["5. Khoi phuc San = SanSang (hoac nhap lai DungCu) & Tong hop chi phi (Q28)"]
+    I5 --> I6["5. Khoi phuc San = SanSang (hoac nhap lai DungCu) & Tong hop chi phi (Q19)"]
 ```
 
 ---
@@ -662,7 +662,7 @@ flowchart TD
 #### Luồng F: Phát hành Thông báo & Tổng hợp Báo cáo MIS (`F18`, `F20`)
 
 1. **Quản lý Thông báo (`F18`):** Kiểm tra chặt chẽ `DoiTuong` (`TatCa`, `CumSan`, `KhachHang`) khớp với `MaCum`/`MaKhachHang` và `NgayKetThuc >= NgayBatDau`. `Admin` đăng được mọi phạm vi; `QuanLy` chỉ đăng cho `CumSan` mình phụ trách hoặc `KhachHang` từng đặt sân tại cụm mình.
-2. **Tổng hợp Báo cáo & Dashboard (`F20`):** Tính toán thời gian thực trạng thái sẵn sàng sân theo cụm (`Q06`), lịch sân trong ngày (`Q12`), doanh thu thực thu 12 tháng (`Q21`), cơ cấu doanh thu (`Q26`), công nợ quá hạn (`Q22`, `Q23`), hàng đợi bảo trì ưu tiên (`Q27`) và báo cáo tổng hợp MIS theo tháng (`Q30`).
+2. **Tổng hợp Báo cáo & Dashboard (`F20`):** Tính toán thời gian thực trạng thái sẵn sàng sân theo cụm (`Q04`), lịch sân trong ngày (`Q07`), doanh thu thực thu 12 tháng (`Q14`), cơ cấu doanh thu (`Q17`), công nợ quá hạn (`Q15`, `Q16`), hàng đợi bảo trì ưu tiên (`Q18`) và báo cáo tổng hợp MIS theo tháng (`Q20`).
 
 ### 4.2b. Ma trận chuyển đổi trạng thái các thực thể chính
 
@@ -774,47 +774,42 @@ sequenceDiagram
 
 ---
 
-## 🔍 PHẦN 5. PHÂN CÔNG & ĐẶC TẢ 30 CÂU TRUY VẤN SQL SERVER (Q01–Q30)
+## 🔍 PHẦN 5. PHÂN CÔNG & ĐẶC TẢ 20 CÂU TRUY VẤN SQL SERVER (Q01–Q20)
 
 ### 5.1. Bảng phân công tổng hợp
 
 | MSSV | Thành viên | Nhóm nghiệp vụ phụ trách | Mã truy vấn | Số lượng |
 |---|---|---|---|:---:|
-| `25110227` | **Đặng Đoàn Minh Khang** | Vai trò, Người dùng, Cụm sân, Sân thể thao, Khung giờ giá, Khách hàng & Đặt sân (Lịch sân / Sân trống) | `Q01 – Q15` | 15 |
-| `25110335` | **Ngô Đức Thành** | Kho dụng cụ, Thuê/trả dụng cụ, Hóa đơn, Chi tiết hóa đơn, Thanh toán, Bảo trì sân, Thông báo & Báo cáo MIS | `Q16 – Q30` | 15 |
-| **Tổng cộng** | **2 thành viên** | **Toàn bộ 14 thực thể** | **`Q01 – Q30`** | **30** |
+| `25110227` | **Đặng Đoàn Minh Khang** | Vai trò, Người dùng, Cụm sân, Sân thể thao, Khung giờ giá, Khách hàng & Đặt sân (Lịch sân / Sân trống) | `Q01 – Q10` | 10 |
+| `25110335` | **Ngô Đức Thành** | Kho dụng cụ, Thuê/trả dụng cụ, Hóa đơn, Chi tiết hóa đơn, Thanh toán, Bảo trì sân & Báo cáo MIS | `Q11 – Q20` | 10 |
+| **Tổng cộng** | **2 thành viên** | **Toàn bộ 14 thực thể** | **`Q01 – Q20`** | **20** |
 
-**Quy ước kỹ thuật cho 30 câu truy vấn SQL Server:**
+**Quy ước kỹ thuật cho 20 câu truy vấn SQL Server:**
 - Toàn bộ truy vấn sử dụng cú pháp **T-SQL (Microsoft SQL Server)** chuẩn hóa và đối chiếu khớp tuyệt đối với 14 bảng ở Phần 2.
-- Tham số đầu vào chuẩn: `@Ngay DATE` (ngày xét nghiệp vụ theo giờ VN, ví dụ `'2026-12-29'`), `@Nam SMALLINT`, `@Thang TINYINT`, `@MaCum INT`, `@LoaiSan VARCHAR(20)`, `@GioBatDau TIME(0)`, `@GioKetThuc TIME(0)`, `@TuKhoa NVARCHAR(100)`, `@MaHoaDon INT`, `@TuNgay DATE`, `@DenNgay DATE`.
+- Tham số đầu vào chuẩn: `@Ngay DATE` (ngày xét nghiệp vụ theo giờ VN, ví dụ `'2026-12-29'`), `@Nam SMALLINT`, `@MaCum INT`, `@GioBatDau TIME(0)`, `@GioKetThuc TIME(0)`, `@TuKhoa NVARCHAR(100)`, `@TuNgay DATE`, `@DenNgay DATE`.
 - Các câu truy vấn bên dưới minh họa góc nhìn toàn hệ thống (`Admin`); khi `QuanLy` hoặc `KhachHang` gọi qua API, tầng Service bổ sung bộ lọc theo `c.MaQuanLy = @CurrentUserId` hoặc `kh.MaNguoiDung = @CurrentUserId`.
 - Tuyệt đối không select cột `MatKhauHash` trong bất kỳ truy vấn nào.
 
 ---
 
-### 5.2. Nhóm 1: Đặng Đoàn Minh Khang (`Q01 – Q15`)
+### 5.2. Nhóm 1: Đặng Đoàn Minh Khang (`Q01 – Q10`)
 
-#### Bảng tổng hợp `Q01 – Q15`
+#### Bảng tổng hợp `Q01 – Q10`
 
 | Mã | Mô tả nghiệp vụ | Bảng liên quan | Kỹ thuật SQL chính |
 |---|---|---|---|
 | **Q01** | Liệt kê danh sách người dùng kèm tên vai trò và trạng thái hoạt động | `NguoiDung`, `VaiTro` | `INNER JOIN`, `ORDER BY` |
-| **Q02** | Đếm số lượng sân theo từng cụm sân và loại sân (kể cả cụm chưa có sân) | `CumSan`, `SanTheThao` | `LEFT JOIN`, `COUNT`, `GROUP BY` |
-| **Q03** | Liệt kê các sân sẵn sàng hoạt động theo loại sân (`CauLong` / `Pickleball`) | `SanTheThao`, `CumSan` | `INNER JOIN`, `WHERE` |
-| **Q04** | Tìm kiếm khách hàng theo Họ tên hoặc Số điện thoại | `KhachHang` | `LIKE` Unicode `N'%'` |
-| **Q05** | Xem bảng cấu hình khung giờ giá đang áp dụng của một cụm sân | `KhungGioGia`, `CumSan` | `INNER JOIN`, `ORDER BY` |
-| **Q06** ★ | Thống kê tổng số sân, sân sẵn sàng, sân bảo trì và số sân Pickleball theo từng cụm | `CumSan`, `SanTheThao` | `LEFT JOIN`, `COUNT`, `SUM(CASE WHEN ...)` |
-| **Q07** | Danh sách cụm sân kèm thông tin người quản lý phụ trách và giờ mở/đóng cửa | `CumSan`, `NguoiDung` | `INNER JOIN` |
-| **Q08** | Top 5 khung giờ có đơn giá theo giờ cao nhất toàn hệ thống | `KhungGioGia`, `CumSan` | `TOP (5)`, `ORDER BY DESC` |
-| **Q09** | Lọc danh sách tài khoản có vai trò Quản lý (`QuanLy`) đang hoạt động | `NguoiDung`, `VaiTro` | `INNER JOIN`, `WHERE` |
-| **Q10** | Thống kê cơ cấu khách hàng theo hạng thành viên (`Thuong`/`VIP`) và giới tính | `KhachHang` | `GROUP BY`, `COUNT(*)` |
-| **Q11** ★ | Tìm sân đang trống trong ngày `@Ngay` và khung giờ `@GioBatDau – @GioKetThuc` | `SanTheThao`, `CumSan`, `DatSan` | `NOT EXISTS`, kiểm tra giao khoảng giờ |
-| **Q12** ★ | Danh sách lịch đặt sân trong ngày `@Ngay` kèm tên cụm, sân và khách hàng | `DatSan`, `SanTheThao`, `CumSan`, `KhachHang` | `INNER JOIN` 4 bảng |
-| **Q13** ★ | Thống kê số lượt đặt sân, tổng tiền sân dự kiến và tiền cọc theo tháng trong năm `@Nam` | `DatSan` | `MONTH`, `SUM`, `DATEFROMPARTS` SARGable |
-| **Q14** | Tìm kiếm phiếu đặt sân theo tên hoặc số điện thoại khách hàng | `DatSan`, `KhachHang`, `SanTheThao` | `INNER JOIN` 3 bảng, `LIKE` |
-| **Q15** | Top 5 sân được đặt nhiều lượt nhất trong năm `@Nam` | `SanTheThao`, `CumSan`, `DatSan` | `TOP (5)`, `COUNT`, `GROUP BY` |
+| **Q02** | Tìm kiếm khách hàng theo Họ tên hoặc Số điện thoại | `KhachHang` | `LIKE` Unicode `N'%'` |
+| **Q03** | Xem bảng cấu hình khung giờ giá đang áp dụng của một cụm sân | `KhungGioGia`, `CumSan` | `INNER JOIN`, `ORDER BY` |
+| **Q04** ★ | Thống kê tổng số sân, sân sẵn sàng, sân bảo trì và phân loại Cầu lông/Pickleball theo từng cụm | `CumSan`, `SanTheThao` | `LEFT JOIN`, `COUNT`, `SUM(CASE WHEN ...)` |
+| **Q05** | Danh sách cụm sân kèm thông tin người quản lý phụ trách và giờ mở/đóng cửa | `CumSan`, `NguoiDung` | `INNER JOIN` |
+| **Q06** ★ | Tìm sân đang trống trong ngày `@Ngay` và khung giờ `@GioBatDau – @GioKetThuc` | `SanTheThao`, `CumSan`, `DatSan` | `NOT EXISTS`, kiểm tra giao khoảng giờ |
+| **Q07** ★ | Danh sách lịch đặt sân trong ngày `@Ngay` kèm tên cụm, sân và khách hàng | `DatSan`, `SanTheThao`, `CumSan`, `KhachHang` | `INNER JOIN` 4 bảng |
+| **Q08** ★ | Thống kê số lượt đặt sân, tổng tiền sân dự kiến và tiền cọc theo tháng trong năm `@Nam` | `DatSan` | `MONTH`, `SUM`, `DATEFROMPARTS` SARGable |
+| **Q09** | Tìm kiếm phiếu đặt sân theo tên hoặc số điện thoại khách hàng | `DatSan`, `KhachHang`, `SanTheThao` | `INNER JOIN` 3 bảng, `LIKE` |
+| **Q10** | Top 5 sân được đặt nhiều lượt nhất trong năm `@Nam` | `SanTheThao`, `CumSan`, `DatSan` | `TOP (5)`, `COUNT`, `GROUP BY` |
 
-#### Chi tiết SQL Server `Q01 – Q15`
+#### Chi tiết SQL Server `Q01 – Q10`
 
 **Q01. Danh sách tài khoản hệ thống kèm tên vai trò**
 ```sql
@@ -831,36 +826,7 @@ ORDER BY n.MaNguoiDung;
 ```
 *Giải thích:* Kết nối `NguoiDung` và `VaiTro` qua `MaVaiTro`, loại trừ tuyệt đối cột `MatKhauHash` để bảo mật thông tin xác thực.
 
-**Q02. Đếm số lượng sân theo từng cụm sân và loại sân**
-```sql
-SELECT c.MaCum,
-       c.TenCum,
-       s.LoaiSan,
-       COUNT(s.MaSan) AS SoLuongSan
-FROM CumSan c
-LEFT JOIN SanTheThao s ON s.MaCum = c.MaCum
-GROUP BY c.MaCum, c.TenCum, s.LoaiSan
-ORDER BY c.MaCum, s.LoaiSan;
-```
-*Giải thích:* Dùng `LEFT JOIN` và `COUNT(s.MaSan)` để cụm sân mới khởi tạo chưa có sân nào vẫn xuất hiện trên kết quả với `SoLuongSan = 0`.
-
-**Q03. Danh sách sân sẵn sàng hoạt động theo loại sân `@LoaiSan`**
-```sql
-SELECT s.MaSan,
-       s.MaSoSan,
-       c.TenCum,
-       s.LoaiSan,
-       s.GiaCoBan,
-       s.MoTa
-FROM SanTheThao s
-INNER JOIN CumSan c ON c.MaCum = s.MaCum
-WHERE s.TrangThai = 'SanSang'
-  AND c.TrangThai = 1
-  AND s.LoaiSan = @LoaiSan
-ORDER BY c.TenCum, s.MaSoSan;
-```
-
-**Q04. Tìm kiếm khách hàng theo Họ tên hoặc Số điện thoại**
+**Q02. Tìm kiếm khách hàng theo Họ tên hoặc Số điện thoại**
 ```sql
 SELECT MaKhachHang,
        HoTen,
@@ -874,7 +840,7 @@ WHERE HoTen LIKE N'%' + @TuKhoa + N'%'
 ORDER BY HoTen;
 ```
 
-**Q05. Liệt kê bảng giá khung giờ đang áp dụng của một cụm sân `@MaCum`**
+**Q03. Liệt kê bảng giá khung giờ đang áp dụng của một cụm sân `@MaCum`**
 ```sql
 SELECT k.MaKhungGio,
        c.TenCum,
@@ -891,7 +857,7 @@ WHERE k.TrangThai = 1
 ORDER BY k.LoaiSan, k.LoaiNgay, k.GioBatDau;
 ```
 
-**Q06 ★. Thống kê tổng số sân, sân sẵn sàng, sân bảo trì và phân loại theo từng cụm**
+**Q04 ★. Thống kê tổng số sân, sân sẵn sàng, sân bảo trì và phân loại theo từng cụm**
 ```sql
 SELECT c.MaCum,
        c.TenCum,
@@ -907,7 +873,7 @@ ORDER BY c.MaCum;
 ```
 *Giải thích:* Kết hợp `LEFT JOIN` và `SUM(CASE WHEN ...)` trên một lượt quét duy nhất để tổng hợp đồng thời trạng thái sẵn sàng/bảo trì và cơ cấu môn thể thao tại từng cụm, bảo đảm cụm chưa có sân trả về `0`.
 
-**Q07. Danh sách cụm sân kèm người quản lý phụ trách**
+**Q05. Danh sách cụm sân kèm người quản lý phụ trách**
 ```sql
 SELECT c.MaCum,
        c.TenCum,
@@ -923,48 +889,7 @@ INNER JOIN NguoiDung n ON n.MaNguoiDung = c.MaQuanLy
 ORDER BY c.TenCum;
 ```
 
-**Q08. Top 5 khung giờ có đơn giá cao nhất toàn hệ thống**
-```sql
-SELECT TOP (5)
-       c.TenCum,
-       k.LoaiSan,
-       k.LoaiNgay,
-       k.TenKhungGio,
-       k.GioBatDau,
-       k.GioKetThuc,
-       k.DonGiaGio
-FROM KhungGioGia k
-INNER JOIN CumSan c ON c.MaCum = k.MaCum
-WHERE k.TrangThai = 1
-ORDER BY k.DonGiaGio DESC, k.MaKhungGio;
-```
-
-**Q09. Danh sách tài khoản có vai trò Quản lý (`QuanLy`) đang hoạt động**
-```sql
-SELECT n.MaNguoiDung,
-       n.TenDangNhap,
-       n.HoTen,
-       n.Email,
-       n.SoDienThoai
-FROM NguoiDung n
-INNER JOIN VaiTro v ON v.MaVaiTro = n.MaVaiTro
-WHERE v.TenVaiTro = 'QuanLy'
-  AND n.TrangThai = 1
-ORDER BY n.HoTen;
-```
-
-**Q10. Thống kê số lượng khách hàng theo hạng thành viên và giới tính**
-```sql
-SELECT HangThanhVien,
-       GioiTinh,
-       COUNT(*) AS SoKhachHang
-FROM KhachHang
-WHERE TrangThai = 1
-GROUP BY HangThanhVien, GioiTinh
-ORDER BY HangThanhVien, SoKhachHang DESC;
-```
-
-**Q11 ★. Tìm các sân đang trống trong ngày `@Ngay` và khung giờ `@GioBatDau – @GioKetThuc`**
+**Q06 ★. Tìm các sân đang trống trong ngày `@Ngay` và khung giờ `@GioBatDau – @GioKetThuc`**
 ```sql
 SELECT s.MaSan,
        s.MaSoSan,
@@ -990,7 +915,7 @@ ORDER BY c.TenCum, s.MaSoSan;
 ```
 *Giải thích:* Kiểm tra đồng thời sân đang `SanSang`, cụm đang hoạt động, khung giờ tìm kiếm nằm gọn trong `GioMoCua..GioDongCua`, và không tồn tại bất kỳ phiếu `DatSan` (khác `'Huy'`) nào giao khoảng `[GioBatDau, GioKetThuc)`.
 
-**Q12 ★. Danh sách lịch đặt sân trong ngày `@Ngay` kèm thông tin khách và sân**
+**Q07 ★. Danh sách lịch đặt sân trong ngày `@Ngay` kèm thông tin khách và sân**
 ```sql
 SELECT d.MaPhieuDat,
        c.TenCum,
@@ -1012,7 +937,7 @@ WHERE d.NgayDat = @Ngay
 ORDER BY c.TenCum, d.GioBatDau, s.MaSoSan;
 ```
 
-**Q13 ★. Thống kê số lượt đặt sân, tổng tiền sân dự kiến và tiền cọc theo tháng trong năm `@Nam`**
+**Q08 ★. Thống kê số lượt đặt sân, tổng tiền sân dự kiến và tiền cọc theo tháng trong năm `@Nam`**
 ```sql
 SELECT MONTH(NgayDat) AS Thang,
        COUNT(*) AS SoLuotDat,
@@ -1025,9 +950,9 @@ WHERE TrangThai <> 'Huy'
 GROUP BY MONTH(NgayDat)
 ORDER BY Thang;
 ```
-*Giải thích:* Dùng khoảng bán mở `[DATEFROMPARTS(@Nam,1,1), DATEFROMPARTS(@Nam+1,1,1))` để tận dụng chỉ mục trên `NgayDat` (SARGable), loại bỏ các phiếu đã hủy. Tiền cọc được tổng hợp riêng trên `DatSan` để phân biệt với doanh thu thực thu ở `Q21`.
+*Giải thích:* Dùng khoảng bán mở `[DATEFROMPARTS(@Nam,1,1), DATEFROMPARTS(@Nam+1,1,1))` để tận dụng chỉ mục trên `NgayDat` (SARGable), loại bỏ các phiếu đã hủy. Tiền cọc được tổng hợp riêng trên `DatSan` để phân biệt với doanh thu thực thu ở `Q14`.
 
-**Q14. Tìm kiếm phiếu đặt sân theo tên hoặc số điện thoại khách hàng**
+**Q09. Tìm kiếm phiếu đặt sân theo tên hoặc số điện thoại khách hàng**
 ```sql
 SELECT d.MaPhieuDat,
        kh.HoTen,
@@ -1045,7 +970,7 @@ WHERE kh.HoTen LIKE N'%' + @TuKhoa + N'%'
 ORDER BY d.NgayDat DESC, d.GioBatDau DESC;
 ```
 
-**Q15. Top 5 sân được đặt nhiều lượt nhất trong năm `@Nam`**
+**Q10. Top 5 sân được đặt nhiều lượt nhất trong năm `@Nam`**
 ```sql
 SELECT TOP (5)
        s.MaSan,
@@ -1065,31 +990,26 @@ ORDER BY SoLuotDat DESC, s.MaSan;
 
 ---
 
-### 5.3. Nhóm 2: Ngô Đức Thành (`Q16 – Q30`)
+### 5.3. Nhóm 2: Ngô Đức Thành (`Q11 – Q20`)
 
-#### Bảng tổng hợp `Q16 – Q30`
+#### Bảng tổng hợp `Q11 – Q20`
 
 | Mã | Mô tả nghiệp vụ | Bảng liên quan | Kỹ thuật SQL chính |
 |---|---|---|---|
-| **Q16** | Danh sách dụng cụ và tổng số lượng đã cho thuê (kể cả dụng cụ chưa có lượt thuê) | `DungCu`, `CumSan`, `ThueDungCu` | `LEFT JOIN`, `COALESCE(SUM(...), 0)` |
-| **Q17** | Danh sách dụng cụ đang được thuê chưa trả (`DangThue`) kèm phiếu đặt và khách hàng | `ThueDungCu`, `DatSan`, `KhachHang`, `DungCu` | `INNER JOIN` 4 bảng |
-| **Q18** | Thống kê số mặt hàng, tổng tồn kho và tổng khả dụng theo từng loại dụng cụ | `DungCu` | `GROUP BY`, `COUNT`, `SUM` |
-| **Q19** | Top 5 khách hàng đặt sân hoàn thành nhiều giờ chơi nhất trong năm `@Nam` | `KhachHang`, `DatSan` | `TOP (5)`, `DATEDIFF(MINUTE, ...)`, `SUM` |
-| **Q20** | Danh sách dụng cụ bị ghi nhận hư hỏng (`HuHong`) kèm tiền bồi thường dự kiến | `ThueDungCu`, `DatSan`, `KhachHang`, `DungCu` | `INNER JOIN` 4 bảng, tính tiền bồi thường |
-| **Q21** ★ | Báo cáo doanh thu thực thu đủ 12 tháng trong năm `@Nam` (tháng không thu hiển thị `0`) | `ThanhToan`, `HoaDon` | `CTE (VALUES 1..12)`, `LEFT JOIN`, `COALESCE` |
-| **Q22** | Danh sách hóa đơn đã phát hành còn dư nợ (chưa thu hoặc thu một phần) | `HoaDon`, `DatSan`, `ThanhToan` | `LEFT JOIN`, `GROUP BY`, `HAVING` |
-| **Q23** | Danh sách hóa đơn quá hạn thanh toán tại ngày `@Ngay` và vẫn còn dư nợ | `HoaDon`, `DatSan`, `KhachHang`, `ThanhToan` | `WHERE HanThanhToan < @Ngay`, `HAVING` |
-| **Q24** | Chi tiết các khoản thu của một hóa đơn kèm mã phiếu đặt sân | `HoaDon`, `ChiTietHoaDon`, `DatSan` | `INNER JOIN` 3 bảng |
-| **Q25** | Tổng hợp tiền thực thu theo phương thức thanh toán trong tháng `@Thang/@Nam` | `ThanhToan`, `HoaDon` | `DATEFROMPARTS`, `DATEADD`, `GROUP BY` |
-| **Q26** | Cơ cấu giá trị hóa đơn phát hành theo nhóm khoản thu (`TienSan` / `ThueDungCu` / `BoiThuongHuHong` / `PhuThu`) | `ChiTietHoaDon`, `HoaDon` | `INNER JOIN`, `SUM`, `GROUP BY` |
-| **Q27** ★ | Danh sách phiếu bảo trì sân/dụng cụ chưa hoàn tất sắp xếp theo ưu tiên giảm dần | `BaoTriSan`, `SanTheThao`, `DungCu`, `CumSan` | `LEFT JOIN`, `COALESCE`, `CASE WHEN` |
-| **Q28** | Thống kê tổng chi phí bảo trì đã hoàn tất theo từng tháng trong năm `@Nam` | `BaoTriSan` | `MONTH`, `SUM`, `GROUP BY` |
-| **Q29** | Danh sách thông báo đã đăng có hiệu lực giao với cửa sổ 7 ngày tới tính từ `@Ngay` | `ThongBao` | `DATEADD`, kiểm tra giao khoảng ngày |
-| **Q30** ★ | Báo cáo tổng hợp MIS tháng: Doanh thu thực thu + Công nợ cuối kỳ + Số phiếu bảo trì | `HoaDon`, `ThanhToan`, `BaoTriSan` | Đa `CTE` độc lập, `CROSS JOIN` |
+| **Q11** | Danh sách dụng cụ và tổng số lượng đã cho thuê (kể cả dụng cụ chưa có lượt thuê) | `DungCu`, `CumSan`, `ThueDungCu` | `LEFT JOIN`, `COALESCE(SUM(...), 0)` |
+| **Q12** | Danh sách dụng cụ đang được thuê chưa trả (`DangThue`) kèm phiếu đặt và khách hàng | `ThueDungCu`, `DatSan`, `KhachHang`, `DungCu` | `INNER JOIN` 4 bảng |
+| **Q13** | Danh sách dụng cụ bị ghi nhận hư hỏng (`HuHong`) kèm tiền bồi thường dự kiến | `ThueDungCu`, `DatSan`, `KhachHang`, `DungCu` | `INNER JOIN` 4 bảng, tính tiền bồi thường |
+| **Q14** ★ | Báo cáo doanh thu thực thu đủ 12 tháng trong năm `@Nam` (tháng không thu hiển thị `0`) | `ThanhToan`, `HoaDon` | `CTE (VALUES 1..12)`, `LEFT JOIN`, `COALESCE` |
+| **Q15** | Danh sách hóa đơn đã phát hành còn dư nợ (chưa thu hoặc thu một phần) | `HoaDon`, `DatSan`, `ThanhToan` | `LEFT JOIN`, `GROUP BY`, `HAVING` |
+| **Q16** | Danh sách hóa đơn quá hạn thanh toán tại ngày `@Ngay` và vẫn còn dư nợ | `HoaDon`, `DatSan`, `KhachHang`, `ThanhToan` | `WHERE HanThanhToan < @Ngay`, `HAVING` |
+| **Q17** | Cơ cấu giá trị hóa đơn phát hành theo nhóm khoản thu (`TienSan` / `ThueDungCu` / `BoiThuongHuHong` / `PhuThu`) | `ChiTietHoaDon`, `HoaDon` | `INNER JOIN`, `SUM`, `GROUP BY` |
+| **Q18** ★ | Danh sách phiếu bảo trì sân/dụng cụ chưa hoàn tất sắp xếp theo ưu tiên giảm dần | `BaoTriSan`, `SanTheThao`, `DungCu`, `CumSan` | `LEFT JOIN`, `COALESCE`, `CASE WHEN` |
+| **Q19** | Thống kê tổng chi phí bảo trì đã hoàn tất theo từng tháng trong năm `@Nam` | `BaoTriSan` | `MONTH`, `SUM`, `GROUP BY` |
+| **Q20** ★ | Báo cáo tổng hợp MIS tháng: Doanh thu thực thu + Công nợ cuối kỳ + Số phiếu bảo trì | `HoaDon`, `ThanhToan`, `BaoTriSan` | Đa `CTE` độc lập, `CROSS JOIN` |
 
-#### Chi tiết SQL Server `Q16 – Q30`
+#### Chi tiết SQL Server `Q11 – Q20`
 
-**Q16. Danh sách dụng cụ và tổng số lượng đã cho thuê hợp lệ**
+**Q11. Danh sách dụng cụ và tổng số lượng đã cho thuê hợp lệ**
 ```sql
 SELECT dc.MaDungCu,
        c.TenCum,
@@ -1108,7 +1028,7 @@ ORDER BY TongSoLuongDaThue DESC, dc.MaDungCu;
 ```
 *Giải thích:* Điều kiện `t.TrangThai <> 'Huy'` đặt ngay trong mệnh đề `ON` của `LEFT JOIN` để những dụng cụ mới nhập kho chưa từng được thuê vẫn hiển thị với `TongSoLuongDaThue = 0`.
 
-**Q17. Danh sách các dụng cụ đang được thuê chưa trả (`TrangThai = 'DangThue'`)**
+**Q12. Danh sách các dụng cụ đang được thuê chưa trả (`TrangThai = 'DangThue'`)**
 ```sql
 SELECT t.MaThue,
        d.MaPhieuDat,
@@ -1125,36 +1045,7 @@ WHERE t.TrangThai = 'DangThue'
 ORDER BY t.ThoiGianGiao ASC, t.MaThue;
 ```
 
-**Q18. Thống kê tồn kho và số lượng khả dụng theo loại dụng cụ**
-```sql
-SELECT LoaiDungCu,
-       COUNT(*) AS SoMatHang,
-       SUM(SoLuongTong) AS TongTonKho,
-       SUM(SoLuongKhaDung) AS TongKhaDung
-FROM DungCu
-WHERE TrangThai = 1
-GROUP BY LoaiDungCu
-ORDER BY TongTonKho DESC;
-```
-
-**Q19. Top 5 khách hàng đặt sân hoàn thành nhiều giờ chơi nhất trong năm `@Nam`**
-```sql
-SELECT TOP (5)
-       kh.MaKhachHang,
-       kh.HoTen,
-       kh.HangThanhVien,
-       COUNT(d.MaDatSan) AS SoLuotHoanThanh,
-       CAST(SUM(DATEDIFF(MINUTE, d.GioBatDau, d.GioKetThuc)) / 60.0 AS DECIMAL(10,2)) AS TongGioChoi
-FROM KhachHang kh
-INNER JOIN DatSan d ON d.MaKhachHang = kh.MaKhachHang
-WHERE d.TrangThai = 'HoanThanh'
-  AND d.NgayDat >= DATEFROMPARTS(@Nam, 1, 1)
-  AND d.NgayDat < DATEFROMPARTS(@Nam + 1, 1, 1)
-GROUP BY kh.MaKhachHang, kh.HoTen, kh.HangThanhVien
-ORDER BY TongGioChoi DESC, kh.MaKhachHang;
-```
-
-**Q20. Danh sách dụng cụ bị hư hỏng (`TrangThai = 'HuHong'`) kèm chi phí bồi thường dự kiến**
+**Q13. Danh sách dụng cụ bị hư hỏng (`TrangThai = 'HuHong'`) kèm chi phí bồi thường dự kiến**
 ```sql
 SELECT t.MaThue,
        d.MaPhieuDat,
@@ -1172,7 +1063,7 @@ WHERE t.TrangThai = 'HuHong'
 ORDER BY t.ThoiGianTra DESC, t.MaThue;
 ```
 
-**Q21 ★. Báo cáo doanh thu thực thu đủ 12 tháng trong năm `@Nam`**
+**Q14 ★. Báo cáo doanh thu thực thu đủ 12 tháng trong năm `@Nam`**
 ```sql
 ;WITH ThangTrongNam AS (
     SELECT v.Thang
@@ -1197,7 +1088,7 @@ ORDER BY m.Thang;
 ```
 *Giải thích:* Bảng ảo `VALUES (1)..(12)` đảm bảo biểu đồ báo cáo năm luôn trả về đủ 12 tháng kể cả tháng chưa phát sinh giao dịch thu tiền (`0`). Doanh thu được ghi nhận theo `ThanhToan.NgayThanhToan` (dòng tiền thực thu).
 
-**Q22. Danh sách hóa đơn đã phát hành còn dư nợ**
+**Q15. Danh sách hóa đơn đã phát hành còn dư nợ**
 ```sql
 SELECT h.MaHoaDon,
        d.MaPhieuDat,
@@ -1215,7 +1106,7 @@ HAVING h.TongTien > COALESCE(SUM(t.SoTien), 0)
 ORDER BY h.HanThanhToan ASC, h.MaHoaDon;
 ```
 
-**Q23. Danh sách hóa đơn quá hạn thanh toán tại ngày `@Ngay`**
+**Q16. Danh sách hóa đơn quá hạn thanh toán tại ngày `@Ngay`**
 ```sql
 SELECT h.MaHoaDon,
        d.MaPhieuDat,
@@ -1235,38 +1126,7 @@ HAVING h.TongTien > COALESCE(SUM(t.SoTien), 0)
 ORDER BY h.HanThanhToan ASC, h.MaHoaDon;
 ```
 
-**Q24. Chi tiết các khoản thu của một hóa đơn `@MaHoaDon` (JOIN 3 bảng)**
-```sql
-SELECT h.MaHoaDon,
-       d.MaPhieuDat,
-       h.NgayLap,
-       c.LoaiKhoan,
-       c.TenKhoan,
-       c.SoLuong,
-       c.DonGia,
-       c.ThanhTien
-FROM HoaDon h
-INNER JOIN ChiTietHoaDon c ON c.MaHoaDon = h.MaHoaDon
-INNER JOIN DatSan d ON d.MaDatSan = h.MaDatSan
-WHERE h.MaHoaDon = @MaHoaDon
-ORDER BY c.MaChiTiet;
-```
-
-**Q25. Tổng hợp tiền thực thu theo phương thức thanh toán trong tháng `@Thang/@Nam`**
-```sql
-SELECT t.PhuongThuc,
-       COUNT(*) AS SoGiaoDich,
-       SUM(t.SoTien) AS TongThu
-FROM ThanhToan t
-INNER JOIN HoaDon h ON h.MaHoaDon = t.MaHoaDon
-WHERE h.TrangThai = 'DaPhatHanh'
-  AND t.NgayThanhToan >= DATEFROMPARTS(@Nam, @Thang, 1)
-  AND t.NgayThanhToan < DATEADD(MONTH, 1, DATEFROMPARTS(@Nam, @Thang, 1))
-GROUP BY t.PhuongThuc
-ORDER BY TongThu DESC;
-```
-
-**Q26. Cơ cấu giá trị hóa đơn phát hành theo nhóm khoản thu trong năm `@Nam`**
+**Q17. Cơ cấu giá trị hóa đơn phát hành theo nhóm khoản thu trong năm `@Nam`**
 ```sql
 SELECT c.LoaiKhoan,
        COUNT(*) AS SoDongChiTiet,
@@ -1280,7 +1140,7 @@ GROUP BY c.LoaiKhoan
 ORDER BY TongGiaTri DESC;
 ```
 
-**Q27 ★. Danh sách phiếu bảo trì sân/dụng cụ chưa hoàn tất theo mức độ ưu tiên**
+**Q18 ★. Danh sách phiếu bảo trì sân/dụng cụ chưa hoàn tất theo mức độ ưu tiên**
 ```sql
 SELECT b.MaBaoTri,
        cs.TenCum,
@@ -1304,7 +1164,7 @@ ORDER BY b.MucUuTien DESC, b.NgayBao ASC, b.MaBaoTri;
 ```
 *Giải thích:* Phiếu có `MucUuTien` cao (`3 - Cao`) được xếp lên đầu hàng đợi; nếu cùng mức ưu tiên thì sắp theo `NgayBao ASC` để xử lý phiếu tồn đọng lâu hơn trước. Ràng buộc `CK_BaoTri_DoiTuong` bảo đảm luôn xác định được duy nhất 1 sân hoặc 1 dụng cụ và cụm sân tương ứng.
 
-**Q28. Thống kê tổng chi phí bảo trì đã hoàn tất theo từng tháng trong năm `@Nam`**
+**Q19. Thống kê tổng chi phí bảo trì đã hoàn tất theo từng tháng trong năm `@Nam`**
 ```sql
 SELECT MONTH(NgayHoanTat) AS Thang,
        COUNT(*) AS SoPhieuHoanTat,
@@ -1317,24 +1177,7 @@ GROUP BY MONTH(NgayHoanTat)
 ORDER BY Thang;
 ```
 
-**Q29. Thông báo đã đăng còn hiệu lực hoặc sắp hiệu lực trong 7 ngày tới**
-```sql
-SELECT MaThongBao,
-       TieuDe,
-       DoiTuong,
-       MaCum,
-       MaKhachHang,
-       NgayBatDau,
-       NgayKetThuc
-FROM ThongBao
-WHERE TrangThai = 'DaDang'
-  AND NgayKetThuc >= @Ngay
-  AND NgayBatDau < DATEADD(DAY, 7, @Ngay)
-ORDER BY NgayBatDau ASC, MaThongBao;
-```
-*Giải thích:* Kiểm tra giao giữa hai khoảng thời gian: khoảng hiệu lực `[NgayBatDau, NgayKetThuc]` của thông báo và cửa sổ 7 ngày `[@Ngay, @Ngay + 6 ngày]`.
-
-**Q30 ★. Báo cáo tổng hợp MIS theo tháng: Doanh thu thực thu + Công nợ cuối kỳ + Số phiếu bảo trì**
+**Q20 ★. Báo cáo tổng hợp MIS theo tháng: Doanh thu thực thu + Công nợ cuối kỳ + Số phiếu bảo trì**
 ```sql
 ;WITH ThuTrongKy AS (
     SELECT COALESCE(SUM(t.SoTien), 0) AS DoanhThu
@@ -1381,14 +1224,14 @@ CROSS JOIN BaoTriTrongKy c;
 
 | Kịch bản kiểm thử (Edge Case) | Truy vấn liên quan | Kết quả thiết kế kỳ vọng |
 |---|---|---|
-| Cụm sân mới tạo chưa có sân nào | `Q02`, `Q06` | Cụm vẫn xuất hiện với `TongSan = 0`, `SanSanSang = 0` (không bị rơi mất do `INNER JOIN`). |
-| Đặt sân sát mép khung giờ đã đặt (`18:00–20:00` vs `20:00–21:00`) | `Q11` | Không báo trùng lịch vì điều kiện giao là bất đẳng thức nghiêm ngặt (`GioBatDau < @GioKetThuc AND GioKetThuc > @GioBatDau`). |
-| Dụng cụ mới nhập kho chưa ai thuê | `Q16` | Vẫn liệt kê dụng cụ với `TongSoLuongDaThue = 0`. |
-| Khách làm hỏng dụng cụ khi trả | `Q20`, `Q24`, `Q26` | Hiện dòng `HuHong` ở `Q20` và dòng `BoiThuongHuHong` trong hóa đơn (`Q24`, `Q26`). |
-| Hóa đơn ở trạng thái `Nhap` hoặc trả nhiều lần | `Q21`, `Q22`, `Q23` | Bỏ qua hoàn toàn hóa đơn `Nhap`; hóa đơn trả một phần có `ConNo = TongTien - SUM(SoTien)`. |
-| Hóa đơn lập tháng 11, trả tiền nốt vào tháng 12 | `Q21`, `Q30` | Báo cáo tháng 11 ghi nhận công nợ cuối kỳ; báo cáo tháng 12 ghi nhận doanh thu thực thu phần mới thu. |
-| Tháng chưa có giao dịch thu tiền nào | `Q21`, `Q30` | `Q21` vẫn trả đủ 12 dòng với tháng đó bằng `0`; `Q30` trả `DoanhThuThucThu = 0`. |
-| Phiếu bảo trì cùng mức ưu tiên cao nhưng báo vào các ngày khác nhau | `Q27` | Xếp mức ưu tiên `3` trước, sau đó phiếu có `NgayBao` cũ hơn lên trước. |
+| Cụm sân mới tạo chưa có sân nào | `Q04` | Cụm vẫn xuất hiện với `TongSan = 0`, `SanSanSang = 0` (không bị rơi mất do `INNER JOIN`). |
+| Đặt sân sát mép khung giờ đã đặt (`18:00–20:00` vs `20:00–21:00`) | `Q06` | Không báo trùng lịch vì điều kiện giao là bất đẳng thức nghiêm ngặt (`GioBatDau < @GioKetThuc AND GioKetThuc > @GioBatDau`). |
+| Dụng cụ mới nhập kho chưa ai thuê | `Q11` | Vẫn liệt kê dụng cụ với `TongSoLuongDaThue = 0`. |
+| Khách làm hỏng dụng cụ khi trả | `Q13`, `Q17` | Hiện dòng `HuHong` ở `Q13` và dòng `BoiThuongHuHong` trong cơ cấu doanh thu (`Q17`). |
+| Hóa đơn ở trạng thái `Nhap` hoặc trả nhiều lần | `Q14`, `Q15`, `Q16` | Bỏ qua hoàn toàn hóa đơn `Nhap`; hóa đơn trả một phần có `ConNo = TongTien - SUM(SoTien)`. |
+| Hóa đơn lập tháng 11, trả tiền nốt vào tháng 12 | `Q14`, `Q20` | Báo cáo tháng 11 ghi nhận công nợ cuối kỳ; báo cáo tháng 12 ghi nhận doanh thu thực thu phần mới thu. |
+| Tháng chưa có giao dịch thu tiền nào | `Q14`, `Q20` | `Q14` vẫn trả đủ 12 dòng với tháng đó bằng `0`; `Q20` trả `DoanhThuThucThu = 0`. |
+| Phiếu bảo trì cùng mức ưu tiên cao nhưng báo vào các ngày khác nhau | `Q18` | Xếp mức ưu tiên `3` trước, sau đó phiếu có `NgayBao` cũ hơn lên trước. |
 
 ---
 
@@ -1733,7 +1576,7 @@ flowchart TD
 | **RESTful API & Routing** | Java Spring Boot (Spring Web) | Chuẩn hóa giao tiếp JSON qua HTTP (`GET/POST/PUT/PATCH`), tách rời tầng giao diện và cơ sở dữ liệu. |
 | **Xác thực & Phân quyền** | Java Spring Security + JWT + BCrypt | Xác thực tập trung, kiểm tra chữ ký token, vai trò (`Admin`/`QuanLy`/`KhachHang`) và phạm vi cụm sân (`CumSan.MaQuanLy`) trên từng request. |
 | **Xử lý nghiệp vụ & Transaction** | Java Service (`@Transactional`) | Thực hiện đồng bộ khóa sân chống double-booking, trừ/hoàn kho `DungCu`, lập hóa đơn và chặn thu vượt dư nợ. |
-| **Truy cập CSDL** | Spring Data JPA / JDBC Template | Ánh xạ 14 thực thể, dùng truy vấn tham số hóa chống SQL Injection và thực thi tối ưu bộ truy vấn báo cáo (`Q01–Q30`). |
+| **Truy cập CSDL** | Spring Data JPA / JDBC Template | Ánh xạ 14 thực thể, dùng truy vấn tham số hóa chống SQL Injection và thực thi tối ưu bộ truy vấn báo cáo (`Q01–Q20`). |
 | **Ứng dụng Desktop** | C# WinForms | Tối ưu cho nhân viên lễ tân/quản lý sân thao tác nhanh tại quầy (chọn slot giờ trống, giao/trả vợt giày, thu tiền nhanh, xuất báo cáo). |
 | **Giao tiếp API từ Client** | C# `HttpClient` + `System.Text.Json` | Gửi request bất đồng bộ (`async/await`), đính kèm `Bearer <JWT>`, xử lý chuẩn mã lỗi HTTP (`400/401/403/404/409`). |
 | **Xuất báo cáo tài liệu** | Java tổng hợp số liệu; C# định dạng xuất | Server tính toán số liệu thống kê chuẩn theo quyền; C# kết xuất bảng biểu ra file Excel/PDF phục vụ in biên lai và báo cáo. |
@@ -1776,7 +1619,7 @@ sport-court-api/
     │   ├── config/                       # Cấu hình CORS, Security, Jackson, Timezone (Asia/Ho_Chi_Minh)
     │   ├── security/                     # JwtTokenProvider, JwtAuthFilter, CustomUserDetailsService
     │   ├── entity/                       # 14 lớp @Entity ánh xạ 1-1 với 14 bảng SQL Server + Enum
-    │   ├── repository/                   # JpaRepository và @Query / NativeQuery cho báo cáo Q01–Q30
+    │   ├── repository/                   # JpaRepository và @Query / NativeQuery cho báo cáo Q01–Q20
     │   ├── dto/                          # Request/Response DTO tách biệt khỏi Entity
     │   ├── service/                      # Logic nghiệp vụ, Transaction khóa sân/kho, phân quyền cụm
     │   ├── controller/                   # REST Controllers tiếp nhận request và trả chuẩn HTTP Status
@@ -1846,8 +1689,8 @@ Theo yêu cầu thiết kế hướng đối tượng trên IntelliJ IDEA, 14 th
 
 ## 📌 PHẦN 7. GHI CHÚ PHẠM VI BÁO CÁO
 
-### 7.1. Giới hạn phạm vi buổi báo cáo (Thứ Ba, 29/12/2026)
+### 7.1. Giới hạn phạm vi buổi báo cáo (Thứ Bảy, 02/01/2027)
 
-1. Buổi báo cáo chỉ nghiệm thu **bản thiết kế Hệ thống Thông tin Quản lý (MIS)**: phân tích bài toán, mô hình **14 thực thể**, lược đồ **ERD & RR**, đặc tả **20 chức năng (`F01–F20`)**, luồng nghiệp vụ & sơ đồ tuần tự, kiến trúc 3 tầng (**Java Spring Boot + C# WinForms + SQL Server**), ánh xạ **Java Entity/Enum** và **30 câu truy vấn SQL (`Q01–Q30`)** (chia đều 15 câu/thành viên).
+1. Buổi báo cáo chỉ nghiệm thu **bản thiết kế Hệ thống Thông tin Quản lý (MIS)**: phân tích bài toán, mô hình **14 thực thể**, lược đồ **ERD & RR**, đặc tả **20 chức năng (`F01–F20`)**, luồng nghiệp vụ & sơ đồ tuần tự, kiến trúc 3 tầng (**Java Spring Boot + C# WinForms + SQL Server**), ánh xạ **Java Entity/Enum** và **20 câu truy vấn SQL (`Q01–Q20`)** (chia đều 10 câu/thành viên).
 2. Toàn bộ cấu trúc thư mục Java/C# và các nhóm API trong Phần 6 mang tính **định hướng thiết kế kỹ thuật**, chưa phải mã nguồn ứng dụng đã hoàn thiện.
 3. Các câu T-SQL và script `CREATE TABLE` / `INSERT INTO` trong Phần 5 đã được đối chiếu tĩnh khớp 100% tên bảng, tên cột và kiểu dữ liệu với mô hình 14 thực thể tại Phần 2; ở giai đoạn triển khai tiếp theo, nhóm sẽ tiến hành thực thi kiểm thử hiệu năng với dữ liệu mẫu trên SQL Server.
